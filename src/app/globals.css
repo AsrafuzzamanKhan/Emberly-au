@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Design tokens (Dec 2026 redesign).
+   Bottle green = the Bangladesh flag and our actions. Alta red = bridal sarees, sale and festive prices.
+   Zari gold = gold thread: thin details and Bengali lettering on green only, never text on white.
+   Imagery is square-cornered; controls get a 3px corner. No card boxes, no drop shadows on content. */
+@theme {
+  --color-paper: #ffffff;
+  --color-stone: #eef1ee;
+  --color-stone-2: #e1e6e2;
+  --color-line: #dde2de;
+  --color-ink: #1c1c1c;
+  --color-ink-2: #3d3f3e;
+  --color-muted: #68706b;
+  --color-brand: #0e4d3a;
+  --color-brand-deep: #093527;
+  --color-brand-soft: #e3eee9;
+  --color-marigold: #c49a3c;
+  --color-marigold-soft: #f6efdc;
+  --color-alta: #a8262b;
+  --color-ok: #2a6a47;
+  --color-ok-soft: #e3f0e7;
+  --color-warn: #87540b;
+  --color-warn-soft: #f8eedb;
+  --color-bad: #a8262b;
+  --color-bad-soft: #f9e6e5;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+
+  --radius-ctl: 3px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* In the base layer so utilities such as font-sans on a heading still win. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* the admin is a working tool: plain sans headings */
+  .admin h1, .admin h2, .admin h3, .admin h4 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.015em; }
+}
+::selection { background: var(--color-brand); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Motion (plan 12.2) ---------- */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* colour / size picker ring */
+.picker-ring {
+  position: relative;
+}
+.picker-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--color-ink);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+  pointer-events: none;
+}
+.picker-ring[data-selected="true"]::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* hover only on mouse devices */
+@media (hover: hover) and (pointer: fine) {
+  .card-img-alt { opacity: 0; transition: opacity 300ms var(--ease-out); }
+  .card:hover .card-img-alt { opacity: 1; }
+  .hover-underline:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .card-img-alt { display: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+  .press:active:not(:disabled) { transform: none; }
+}
+
+/* Toast: rises from bottom, leaves the same way. Transitions, not keyframes, so it can be interrupted. */
+.toast {
+  transform: translateY(calc(100% + 28px));
+  opacity: 0;
+  transition: transform 400ms var(--ease-drawer), opacity 400ms var(--ease-out);
+}
+.toast[data-visible="true"] { transform: translateY(0); opacity: 1; }
+
+/* Cart drawer / side sheets: slide from the edge, 400 ms iOS drawer curve; backdrop fades. */
+.sheet-backdrop { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.sheet-backdrop[data-open="true"] { opacity: 1; }
+.sheet-right { transform: translateX(100%); transition: transform 400ms var(--ease-drawer); }
+.sheet-left { transform: translateX(-100%); transition: transform 400ms var(--ease-drawer); }
+.sheet-bottom { transform: translateY(100%); transition: transform 400ms var(--ease-drawer); }
+.sheet-right[data-open="true"], .sheet-left[data-open="true"], .sheet-bottom[data-open="true"] { transform: none; }
+
+/* Dropdown (search + address suggestions): fade + scale from 0.97, origin at the input. */
+.pop {
+  transform-origin: top center;
+  transform: scale(0.97);
+  opacity: 0;
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.pop[data-open="true"] { transform: scale(1); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast[data-visible="true"],
+  .sheet-right, .sheet-left, .sheet-bottom,
+  .pop, .pop[data-open="true"] { transform: none !important; }
+  .sheet-right, .sheet-left, .sheet-bottom { opacity: 0; transition: opacity 200ms linear; }
+  .sheet-right[data-open="true"], .sheet-left[data-open="true"], .sheet-bottom[data-open="true"] { opacity: 1; }
+}
+
+/* Sign-in prompt: card rises in (sheet on mobile, centred card on desktop), backdrop fades. */
+@keyframes prompt-in { from { transform: translateY(24px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.prompt-card { animation: prompt-in 320ms var(--ease-drawer) both; }
+.prompt-backdrop { animation: fade-in 240ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .prompt-card { animation: fade-in 150ms linear both; }
+}
+
+/* form fields: in the components layer so Tailwind utilities (pl-9, h-10…) can override them */
+@layer components {
+.field {
+  height: 3rem;
+  width: 100%;
+  border-radius: var(--radius-ctl);
+  border: 1px solid var(--color-line);
+  background: #fff;
+  padding: 0 0.95rem;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.field:focus { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.field-error { border-color: var(--color-bad); }
+select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23776e72' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.5rem; }
+.label { display: block; margin-bottom: 0.4rem; font-size: 14px; font-weight: 600; }
+}
