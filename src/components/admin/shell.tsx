@@ -107,7 +107,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </nav>
       <div className="border-t border-white/10 p-4 text-[13px] text-white/70">
         <p className="truncate text-white">{user!.email}</p>
-        <p>{roles.filter((r) => r !== "Customer").join(", ")}, 2FA on</p>
+        <p>{roles.filter((r) => r !== "Customer").join(", ")}</p>
         <div className="mt-3 flex gap-3">
           <Link href="/" className="underline underline-offset-4 hover:text-white">View store</Link>
           <button onClick={async () => { await signOut(); router.push("/admin/login"); }} className="underline underline-offset-4 hover:text-white">Sign out</button>

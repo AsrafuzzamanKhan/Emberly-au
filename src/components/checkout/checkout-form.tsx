@@ -106,7 +106,7 @@ export function CheckoutForm() {
     if (!f.suburb.trim()) err.suburb = "Enter your suburb.";
     if (!STATES.includes(f.state)) err.state = "Choose a state.";
     if (!/^\d{4}$/.test(f.postcode)) err.postcode = "Enter a 4-digit postcode.";
-    if (!shipCode) err.shipping = "Choose a delivery option.";
+    if (!shipCode) err.shipping = store.showDeliveryOptions ? "Choose a delivery option." : "We couldn't work out delivery yet. Check your postcode and try again.";
     setErrors(err);
     if (Object.keys(err).length) {
       document.getElementById(Object.keys(err)[0])?.focus();
@@ -205,7 +205,7 @@ export function CheckoutForm() {
             </div>
           </section>
 
-          <section aria-labelledby="h-ship">
+          {store.showDeliveryOptions && <section aria-labelledby="h-ship">
             <h2 id="h-ship" className="mb-4 text-xl">Delivery method</h2>
             {!options && !quoteError && <p className="rounded-[4px] bg-stone p-4 text-[14px] text-muted">Enter your postcode to see Australia Post prices and delivery times.</p>}
             {quoteError && <p className="rounded-[4px] bg-bad-soft p-4 text-[14px] text-bad">{quoteError}</p>}
@@ -227,7 +227,7 @@ export function CheckoutForm() {
               </div>
             )}
             {errors.shipping && <p className="mt-2 text-[13px] text-bad">{errors.shipping}</p>}
-          </section>
+          </section>}
 
           <section>
             <label className="flex items-start gap-3 text-[14px] leading-snug">
@@ -276,11 +276,12 @@ export function CheckoutForm() {
             <dl className="mt-5 space-y-2 border-t border-line pt-4 text-[15px]">
               <div className="flex justify-between"><dt>Subtotal</dt><dd className="tabular-nums">{formatCents(subtotal)}</dd></div>
               {discount && discount.discountCents > 0 && <div className="flex justify-between text-ok"><dt>Discount ({discount.code})</dt><dd className="tabular-nums">−{formatCents(discount.discountCents)}</dd></div>}
-              <div className="flex justify-between"><dt>Delivery</dt><dd className="tabular-nums">{ship ? (shipCents === 0 ? "Free" : formatCents(shipCents)) : "Enter postcode"}</dd></div>
+              <div className="flex justify-between"><dt>Delivery{!store.showDeliveryOptions && ship ? ` (${ship.name})` : ""}</dt><dd className="tabular-nums">{ship ? (shipCents === 0 ? "Free" : formatCents(shipCents)) : "Enter postcode"}</dd></div>
               <div className="flex justify-between border-t border-line pt-3 text-[18px] font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatCents(total)}</dd></div>
               <p className="text-[13px] text-muted">{store.gstRegistered ? `Includes ${formatCents(gstOf(total))} GST` : "GST not included (seller not registered for GST)"}. AUD.</p>
             </dl>
 
+            {!store.showDeliveryOptions && (quoteError || errors.shipping) && <p role="alert" className="mt-4 rounded-[3px] bg-bad-soft p-3 text-[14px] text-bad">{quoteError ?? errors.shipping}</p>}
             {formError && <p role="alert" className="mt-4 rounded-[3px] bg-bad-soft p-3 text-[14px] text-bad">{formError}</p>}
             {!payment && (
               <>

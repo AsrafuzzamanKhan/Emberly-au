@@ -67,7 +67,7 @@ export function UsersAdmin() {
   };
   return (
     <>
-      <PageHead title="Users and roles" sub="Staff can view and ship orders only. SuperAdmin can do everything. Both need 2FA." />
+      <PageHead title="Users and roles" sub="Staff can view and ship orders only. SuperAdmin can do everything." />
       {err && <p role="alert" className="mb-4 rounded-[3px] bg-bad-soft p-3 text-[14px] text-bad">{err}</p>}
       <Panel>
         <div className="border-b border-line p-3"><input aria-label="Search users" className="field h-9 max-w-xs text-[14px]" placeholder="Search name or email" value={q} onChange={(e) => setQ(e.target.value)} /></div>

@@ -9,6 +9,7 @@ export const store = {
   freeShippingThresholdCents: 9900,
   changeOfMindReturnDays: 30,
   stockReservationMinutes: 30,
+  showDeliveryOptions: false, // true = shoppers choose Parcel Post, Express or Parcel Locker; false = always Parcel Post
   gstRegistered: false, // turn on once registered (GST turnover $75k)
 };
 
