@@ -156,6 +156,13 @@ body {
   .prompt-card { animation: fade-in 150ms linear both; }
 }
 
+/* Hero: the gold zari edge is drawn across once on load. */
+@keyframes zari-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.zari { animation: zari-draw 1400ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .zari { animation: none; }
+}
+
 /* form fields: in the components layer so Tailwind utilities (pl-9, h-10…) can override them */
 @layer components {
 .field {

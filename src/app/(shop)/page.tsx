@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getCategories, searchProducts } from "@/lib/catalog";
+import { Hero } from "@/components/shop/hero";
 import { ProductCard, ProductGrid } from "@/components/shop/product-card";
 import type { Category } from "@/lib/types";
 
@@ -37,30 +38,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ---------- Hero: the clothes first. Two full-bleed photographs, one headline. ---------- */}
-      <section className="relative bg-ink">
-        <div className="grid h-[78vh] max-h-[820px] min-h-[520px] md:grid-cols-[1.25fr_1fr]">
-          <div className="relative">
-            <Image src={u("1641699862936-be9f49b1c38d", 1600)} alt="Woman wearing a purple and gold silk saree" fill priority sizes="(min-width: 768px) 56vw, 100vw" className="object-cover object-[50%_25%]" />
-          </div>
-          <div className="relative hidden md:block">
-            <Image src={u("1770359993283-a2c2f386584e", 1200)} alt="Man in a blue cotton panjabi" fill priority sizes="44vw" className="object-cover object-top" />
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pt-40">
-          <div className="mx-auto max-w-[1400px] px-4 pb-10 md:pb-14">
-            <h1 className="max-w-[16ch] text-[3rem] leading-[0.95] text-white sm:text-[4rem] lg:text-[5rem]">Dressed for Eid, and every day after</h1>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="/shop?festive=1" className="press rounded-[3px] bg-white px-6 py-3.5 text-[15px] font-semibold text-ink hover:bg-marigold-soft">
-                Shop the festive edit
-              </Link>
-              <Link href="/shop?new=1" className="text-[15px] text-white underline underline-offset-[6px] hover:text-marigold-soft">
-                New this week
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* ---------- Category index: names set like a store directory, grouped by department ---------- */}
       <section className="mx-auto max-w-[1400px] px-4 pt-14" aria-labelledby="cats">
